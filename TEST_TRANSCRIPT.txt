@@ -1,0 +1,363 @@
+Pantry Tracker — recorded console tests
+Run date: 2026-11-16
+Command: python test_app.py
+
+Test 1: input='Canned Corn'
+Expected: 12 cans of Canned Corn
+Actual console output:
+Canned Corn
+  On hand: 12 cans
+  Category: Vegetables
+  Low-stock level: 4 cans
+  Best by: 2028-06-30
+  Status: In stock
+
+Goodbye!
+Result: PASS
+
+Test 2: input='CANNED CORN'
+Expected: 12 cans, ignoring case
+Actual console output:
+Canned Corn
+  On hand: 12 cans
+  Category: Vegetables
+  Low-stock level: 4 cans
+  Best by: 2028-06-30
+  Status: In stock
+
+Goodbye!
+Result: PASS
+
+Test 3: input='  canned corn  '
+Expected: 12 cans, ignoring edge spaces
+Actual console output:
+Canned Corn
+  On hand: 12 cans
+  Category: Vegetables
+  Low-stock level: 4 cans
+  Best by: 2028-06-30
+  Status: In stock
+
+Goodbye!
+Result: PASS
+
+Test 4: input='how many cans of corn do we have'
+Expected: 12 cans of Canned Corn
+Actual console output:
+Canned Corn
+  On hand: 12 cans
+  Category: Vegetables
+  Low-stock level: 4 cans
+  Best by: 2028-06-30
+  Status: In stock
+
+Goodbye!
+Result: PASS
+
+Test 5: input=' HOW MANY CANS OF CORN DO WE HAVE? '
+Expected: 12 cans with case, spaces, and punctuation
+Actual console output:
+Canned Corn
+  On hand: 12 cans
+  Category: Vegetables
+  Low-stock level: 4 cans
+  Best by: 2028-06-30
+  Status: In stock
+
+Goodbye!
+Result: PASS
+
+Test 6: input='Canned    Corn'
+Expected: 12 cans, ignoring repeated spaces
+Actual console output:
+Canned Corn
+  On hand: 12 cans
+  Category: Vegetables
+  Low-stock level: 4 cans
+  Best by: 2028-06-30
+  Status: In stock
+
+Goodbye!
+Result: PASS
+
+Test 7: input='Dragon Fruit'
+Expected: Helpful no-match message
+Actual console output:
+No matching item found. Try a name such as Canned Corn or Rice.
+Goodbye!
+Result: PASS
+
+Test 8: input=''
+Expected: Ask again after a blank entry
+Actual console output:
+Please enter an item name, 'what is low', or 'quit'.
+Goodbye!
+Result: PASS
+
+Test 9: input='   '
+Expected: Ask again after spaces only
+Actual console output:
+Please enter an item name, 'what is low', or 'quit'.
+Goodbye!
+Result: PASS
+
+Test 10: input='what is low'
+Expected: Exactly 11 low or out-of-stock items
+Actual console output:
+Low stock (on hand is at or below the low-stock level):
+Canned Green Beans
+  On hand: 3 cans
+  Category: Vegetables
+  Low-stock level: 4 cans
+  Best by: 2028-04-30
+  Status: LOW STOCK
+
+Tomato Paste
+  On hand: 2 cans
+  Category: Vegetables
+  Low-stock level: 2 cans
+  Best by: 2028-02-29
+  Status: LOW STOCK
+
+Canned Spinach
+  On hand: 0 cans
+  Category: Vegetables
+  Low-stock level: 2 cans
+  Best by: 2028-01-31
+  Status: OUT OF STOCK
+
+Pinto Beans
+  On hand: 2 cans
+  Category: Beans
+  Low-stock level: 3 cans
+  Best by: 2028-11-30
+  Status: LOW STOCK
+
+Brown Rice
+  On hand: 2 bags
+  Category: Grains
+  Low-stock level: 3 bags
+  Best by: 2027-05-31
+  Status: LOW STOCK
+
+Baking Powder
+  On hand: 1 containers
+  Category: Baking
+  Low-stock level: 1 containers
+  Best by: 2027-03-31
+  Status: LOW STOCK
+
+Grape Jelly
+  On hand: 2 jars
+  Category: Spreads
+  Low-stock level: 2 jars
+  Best by: 2027-10-31
+  Status: LOW STOCK
+
+Canned Chicken
+  On hand: 3 cans
+  Category: Protein
+  Low-stock level: 4 cans
+  Best by: 2028-12-31
+  Status: LOW STOCK
+
+Vegetable Soup
+  On hand: 2 cans
+  Category: Soup
+  Low-stock level: 3 cans
+  Best by: 2028-06-30
+  Status: LOW STOCK
+
+Applesauce
+  On hand: 3 jars
+  Category: Fruit
+  Low-stock level: 3 jars
+  Best by: 2027-12-31
+  Status: LOW STOCK
+
+Crackers
+  On hand: 0 boxes
+  Category: Snacks
+  Low-stock level: 2 boxes
+  Best by: 2027-02-28
+  Status: OUT OF STOCK
+
+Goodbye!
+Result: PASS
+
+Test 11: input=' WHAT IS LOW? '
+Expected: Same 11 items with forgiving input
+Actual console output:
+Low stock (on hand is at or below the low-stock level):
+Canned Green Beans
+  On hand: 3 cans
+  Category: Vegetables
+  Low-stock level: 4 cans
+  Best by: 2028-04-30
+  Status: LOW STOCK
+
+Tomato Paste
+  On hand: 2 cans
+  Category: Vegetables
+  Low-stock level: 2 cans
+  Best by: 2028-02-29
+  Status: LOW STOCK
+
+Canned Spinach
+  On hand: 0 cans
+  Category: Vegetables
+  Low-stock level: 2 cans
+  Best by: 2028-01-31
+  Status: OUT OF STOCK
+
+Pinto Beans
+  On hand: 2 cans
+  Category: Beans
+  Low-stock level: 3 cans
+  Best by: 2028-11-30
+  Status: LOW STOCK
+
+Brown Rice
+  On hand: 2 bags
+  Category: Grains
+  Low-stock level: 3 bags
+  Best by: 2027-05-31
+  Status: LOW STOCK
+
+Baking Powder
+  On hand: 1 containers
+  Category: Baking
+  Low-stock level: 1 containers
+  Best by: 2027-03-31
+  Status: LOW STOCK
+
+Grape Jelly
+  On hand: 2 jars
+  Category: Spreads
+  Low-stock level: 2 jars
+  Best by: 2027-10-31
+  Status: LOW STOCK
+
+Canned Chicken
+  On hand: 3 cans
+  Category: Protein
+  Low-stock level: 4 cans
+  Best by: 2028-12-31
+  Status: LOW STOCK
+
+Vegetable Soup
+  On hand: 2 cans
+  Category: Soup
+  Low-stock level: 3 cans
+  Best by: 2028-06-30
+  Status: LOW STOCK
+
+Applesauce
+  On hand: 3 jars
+  Category: Fruit
+  Low-stock level: 3 jars
+  Best by: 2027-12-31
+  Status: LOW STOCK
+
+Crackers
+  On hand: 0 boxes
+  Category: Snacks
+  Low-stock level: 2 boxes
+  Best by: 2027-02-28
+  Status: OUT OF STOCK
+
+Goodbye!
+Result: PASS
+
+Test 12: input='Canned Spinach'
+Expected: Zero cans; OUT OF STOCK
+Actual console output:
+Canned Spinach
+  On hand: 0 cans
+  Category: Vegetables
+  Low-stock level: 2 cans
+  Best by: 2028-01-31
+  Status: OUT OF STOCK
+
+Goodbye!
+Result: PASS
+
+Test 13: input='Tomato Paste'
+Expected: 2 cans; LOW STOCK at threshold 2
+Actual console output:
+Tomato Paste
+  On hand: 2 cans
+  Category: Vegetables
+  Low-stock level: 2 cans
+  Best by: 2028-02-29
+  Status: LOW STOCK
+
+Goodbye!
+Result: PASS
+
+Test 14: input='Rice'
+Expected: Brown Rice: 2 bags; White Rice: 7 bags, separately
+Actual console output:
+Multiple items match. Quantities are shown separately:
+White Rice
+  On hand: 7 bags
+  Category: Grains
+  Low-stock level: 3 bags
+  Best by: 2027-11-30
+  Status: In stock
+
+Brown Rice
+  On hand: 2 bags
+  Category: Grains
+  Low-stock level: 3 bags
+  Best by: 2027-05-31
+  Status: LOW STOCK
+
+Goodbye!
+Result: PASS
+
+Test 15: input='cornmeal'
+Expected: No substring match to Corn
+Actual console output:
+No matching item found. Try a name such as Canned Corn or Rice.
+Goodbye!
+Result: PASS
+
+Test 16: input='cans'
+Expected: Helpful message for incomplete query
+Actual console output:
+No matching item found. Try a name such as Canned Corn or Rice.
+Goodbye!
+Result: PASS
+
+Test 17: input='quit'
+Expected: Goodbye and exit immediately
+Actual console output:
+Goodbye!
+Result: PASS
+
+Test 18: input='  QUIT  '
+Expected: Goodbye and exit, ignoring case and spaces
+Actual console output:
+Goodbye!
+Result: PASS
+
+Test 19: input='corn\nblack beans'
+Expected: Allow two searches in one session
+Actual console output:
+Canned Corn
+  On hand: 12 cans
+  Category: Vegetables
+  Low-stock level: 4 cans
+  Best by: 2028-06-30
+  Status: In stock
+
+Black Beans
+  On hand: 10 cans
+  Category: Beans
+  Low-stock level: 4 cans
+  Best by: 2028-09-30
+  Status: In stock
+
+Goodbye!
+Result: PASS

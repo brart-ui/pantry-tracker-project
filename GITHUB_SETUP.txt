@@ -1,0 +1,90 @@
+PANTRY TRACKER — FINISH GITHUB SETUP
+
+Prepared locally:
+- main: first commit, 'Initial project setup', with app.py, README.md, .gitignore.
+- core: working program, 32 sample products, README, tests, and Issue drafts.
+- pantry-tracker-history.bundle: portable Git history for both branches.
+
+Not completed online:
+No public GitHub repository or GitHub Issues were created. GitHub was not signed
+in during preparation. The three Issue descriptions are in GITHUB_ISSUES.txt.
+The local commits use the explicit placeholder identity
+Student <student@example.invalid>, not your GitHub identity.
+
+1. Extract the ZIP. Keep pantry-tracker-history.bundle available.
+2. Install Git, Python 3, and VS Code if necessary.
+3. Sign in to your own GitHub account. Create a PUBLIC repository named
+   pantry-tracker. Start from scratch: do not choose a template or add a README,
+   .gitignore, or license on GitHub.
+4. In a terminal, move to the extracted pantry-tracker folder (the folder that
+   contains pantry-tracker-history.bundle). Restore the prepared history into
+   a sibling folder with:
+
+   git clone pantry-tracker-history.bundle ../pantry-tracker-import
+   cd ../pantry-tracker-import
+   git branch main origin/main
+   git remote remove origin
+
+   The clone opens on core. Both local branches now exist.
+
+5. Set your real commit name and your GitHub-provided private commit email:
+
+   git config user.name "YOUR NAME"
+   git config user.email "YOUR GITHUB NOREPLY EMAIL"
+
+   These commands set future commit identity. If you want the two prepared
+   commits attributed to you, replace their placeholder author before pushing:
+
+   git rebase -i --root
+
+   In the editor, change 'pick' to 'edit' on both commit lines, save, and close.
+   At EACH stop run:
+
+   git commit --amend --reset-author --no-edit
+   git rebase --continue
+
+   Rebase rewrites core's history. Then point main at the rewritten setup commit:
+
+   git branch -f main core~1
+
+6. Copy your new repository's HTTPS URL from GitHub. Replace USERNAME below:
+
+   git remote add origin https://github.com/USERNAME/pantry-tracker.git
+   git push -u origin main
+   git push -u origin core
+
+   Sign in if Git asks. The public repository contains fictional sample data.
+   These commands preserve the separate setup and core-feature branches.
+
+7. To clone FROM GitHub and open in VS Code, move to another parent folder and run:
+
+   git clone https://github.com/USERNAME/pantry-tracker.git pantry-tracker-vscode
+   cd pantry-tracker-vscode
+   git switch core
+   code .
+
+   If 'code' is unavailable, use VS Code > File > Open Folder and choose this folder.
+   Continue feature work on core.
+
+8. Open GitHub > your repository > Issues > New issue. Create all three Issues
+   from GITHUB_ISSUES.txt. Review them against your instructor's directions.
+9. In VS Code's terminal, run:
+
+   python app.py
+   python test_app.py
+
+   Windows alternative: py app.py and py test_app.py.
+   macOS/Linux alternative: python3 app.py and python3 test_app.py.
+
+10. On GitHub, select the core branch and confirm app.py, README.md, test_app.py,
+    TEST_TRANSCRIPT.txt, and .gitignore appear. Confirm there are at least three
+    Issues and that the README's Test Results table renders correctly.
+
+BEFORE SUBMISSION
+- Compare the data and client description with the complete Project Overview.
+  Only the pantry feature excerpt was supplied during preparation.
+- Read the missing end of Part E, which stopped at 'Describe at lea'.
+  Add any required reflection or other missing submission instructions.
+- Read the code and repeat the tests so you can explain your work.
+- Check your course AI-use and disclosure requirements.
+- Follow the instructor's submission steps. Due: November 22, 2026, 6:00 p.m. Eastern.
